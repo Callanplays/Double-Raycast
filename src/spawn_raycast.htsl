@@ -15,6 +15,13 @@
 //   Higher values: for AOE attacks. Do not use headshot detection!
 globalvar ray/dist2 = 1.0
 
+// Squared radius around the target's head center used for headshots.
+// 0.2 = approximately 0.45 blocks, covering the visible player head.
+globalvar ray/headDist2 = 0.2
+
+// Squared maximum range. 225 = 15 blocks.
+globalvar ray/maxDist2 = 225.0
+
 // Initialize minimum distance tracking (large number = no hit yet)
 globalvar ray/minDist = 999999.0
 
@@ -100,9 +107,102 @@ if () {
 
     globalvar ray/dist2Scaled = "%var.global/ray/dist2 0.0%D" false
     globalvar ray/dist2Scaled *= "%var.global/ray/look/len2 1.0%D" false
+    globalvar ray/headScaled2 = "%var.global/ray/headDist2 0.0%D" false
+    globalvar ray/headScaled2 *= "%var.global/ray/look/len2 1.0%D" false
+    globalvar ray/maxScaled2 = "%var.global/ray/maxDist2 0.0%D" false
+    globalvar ray/maxScaled2 *= "%var.global/ray/look/len2 1.0%D" false
 }
 // DEBUG LOOK VECTOR
 // chat "Look: %var.global/ray/look/x% %var.global/ray/look/y% %var.global/ray/look/z%"
+
+// Draw a two-tick glowstone beam from the caster's eye along the same look
+// vector used by the hit test. World-space eye height must be added before the
+// look offset; a local-coordinate Y offset rotates behind the player at steep pitch.
+if () {
+    var beamStepX = "%var.global/ray/look/x 0.0%D" false
+    var beamStepX *= 0.75 false
+    var beamStepY = "%var.global/ray/look/y 0.0%D" false
+    var beamStepY *= 0.75 false
+    var beamStepZ = "%var.global/ray/look/z 0.0%D" false
+    var beamStepZ *= 0.75 false
+
+    var beamX = "%player.pos.x%D" false
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY = "%player.pos.y%D" false
+    var beamY += 1.62 false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ = "%player.pos.z%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+}
+if () {
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+}
+if () {
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+}
+if () {
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+}
+if () {
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+    var beamX += "%var.player/beamStepX 0.0%D" false
+    var beamY += "%var.player/beamStepY 0.0%D" false
+    var beamZ += "%var.player/beamStepZ 0.0%D" false
+    dropItem "minecraft:glowstone_dust" Custom_Coordinates "%var.player/beamX% %var.player/beamY% %var.player/beamZ%" false true false false 2 20
+}
 
 // CD7: Set ray position (at eye level) and trigger raycast
 if () {
@@ -139,6 +239,8 @@ if () {
     globalvar ray/pos/z unset
     globalvar ray/dist2 unset
     globalvar ray/dist2Scaled unset
+    globalvar ray/headDist2 unset
+    globalvar ray/headScaled2 unset
     globalvar ray/minDist unset
     globalvar ray/length unset
     globalvar ray/active unset
@@ -149,4 +251,15 @@ if () {
     var temp2 unset
     var temp3 unset
     var tempa unset
+    var beamX unset
+    var beamY unset
+    var beamZ unset
+    var beamStepX unset
+    var beamStepY unset
+    var beamStepZ unset
+}
+
+if () {
+    globalvar ray/maxDist2 unset
+    globalvar ray/maxScaled2 unset
 }

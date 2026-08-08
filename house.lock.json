@@ -7,27 +7,35 @@
         "FUNCTION:Spawn Raycast": {
             "type": "FUNCTION",
             "identity": "Spawn Raycast",
-            "hash": "0x21f6dbdcfe729",
+            "hash": "0x36b3d1536174a",
             "listScanHashes": {
-                "actions": "0x16f6f2bb54544d"
+                "actions": "0xf1495cba96385"
             },
             "listContentHashes": {
-                "actions": "0x1ccc33bc426615"
+                "actions": "0x72fe093fc2a43"
             },
             "itemDependencies": {
                 "version": 1,
-                "dependencies": []
+                "dependencies": [
+                    {
+                        "target": {
+                            "kind": "vanilla",
+                            "id": "minecraft:glowstone_dust"
+                        },
+                        "fingerprint": "0x1c6701e085870"
+                    }
+                ]
             }
         },
         "FUNCTION:Raycast": {
             "type": "FUNCTION",
             "identity": "Raycast",
-            "hash": "0x16630accd0a857",
+            "hash": "0x6aa77e3b2984b",
             "listScanHashes": {
-                "actions": "0x39f72f18f83ed"
+                "actions": "0xa8ac525ae1217"
             },
             "listContentHashes": {
-                "actions": "0x1d81ce2a1121a5"
+                "actions": "0xaeb50fa51c898"
             },
             "itemDependencies": {
                 "version": 1,
