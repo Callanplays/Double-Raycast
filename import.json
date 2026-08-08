@@ -1,0 +1,9 @@
+{
+  "functions": [
+    { "name": "Spawn Raycast", "actions": "src/spawn_raycast.htsl" },
+    { "name": "Raycast", "actions": "src/raycast.htsl" },
+    { "name": "Raycast:Resolve", "actions": "src/resolve.htsl" },
+    { "name": "Raycast:Sender", "actions": "src/sender.htsl" },
+    { "name": "Raycast:Target", "actions": "src/target.htsl" }
+  ]
+}

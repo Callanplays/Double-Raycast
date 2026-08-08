@@ -1,0 +1,9 @@
+// Only the closest target receives the callback.
+if (var ray/myDist = globalvar ray/minDist, var ray/myDist > 0) {
+    function "Raycast:Target"
+}
+
+if () {
+    var ray/myDist unset
+    var ray/myHeadshot unset
+}

@@ -1,0 +1,83 @@
+{
+    "schemaVersion": 1,
+    "houseUuid": "2a22ef8d-4b0f-40c3-8cbd-cbeff5e009d1",
+    "scanHashVersion": 2,
+    "contentHashVersion": 7,
+    "importables": {
+        "FUNCTION:Spawn Raycast": {
+            "type": "FUNCTION",
+            "identity": "Spawn Raycast",
+            "hash": "0x21f6dbdcfe729",
+            "listScanHashes": {
+                "actions": "0x16f6f2bb54544d"
+            },
+            "listContentHashes": {
+                "actions": "0x1ccc33bc426615"
+            },
+            "itemDependencies": {
+                "version": 1,
+                "dependencies": []
+            }
+        },
+        "FUNCTION:Raycast": {
+            "type": "FUNCTION",
+            "identity": "Raycast",
+            "hash": "0x16630accd0a857",
+            "listScanHashes": {
+                "actions": "0x39f72f18f83ed"
+            },
+            "listContentHashes": {
+                "actions": "0x1d81ce2a1121a5"
+            },
+            "itemDependencies": {
+                "version": 1,
+                "dependencies": []
+            }
+        },
+        "FUNCTION:Raycast:Resolve": {
+            "type": "FUNCTION",
+            "identity": "Raycast:Resolve",
+            "hash": "0x14df4cdc2559d6",
+            "listScanHashes": {
+                "actions": "0x1bfa7a37e761a8"
+            },
+            "listContentHashes": {
+                "actions": "0x5434ab72ed033"
+            },
+            "itemDependencies": {
+                "version": 1,
+                "dependencies": []
+            }
+        },
+        "FUNCTION:Raycast:Sender": {
+            "type": "FUNCTION",
+            "identity": "Raycast:Sender",
+            "hash": "0x9f96953fb9ad7",
+            "listScanHashes": {
+                "actions": "0x1c7313124b8eb"
+            },
+            "listContentHashes": {
+                "actions": "0x11ccce19f5a47c"
+            },
+            "itemDependencies": {
+                "version": 1,
+                "dependencies": []
+            }
+        },
+        "FUNCTION:Raycast:Target": {
+            "type": "FUNCTION",
+            "identity": "Raycast:Target",
+            "hash": "0xd6770c8661d09",
+            "listScanHashes": {
+                "actions": "0x1c7313124b8eb"
+            },
+            "listContentHashes": {
+                "actions": "0x7dd5f441d0407"
+            },
+            "itemDependencies": {
+                "version": 1,
+                "dependencies": []
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+// Replace this example with target-side behavior for your weapon or ability.
+if (globalvar ray/headshot = 1) {
+    chat "&c&lYou were hit by a HEADSHOT!"
+} else {
+    chat "&7Hit (bodyshot)"
+}

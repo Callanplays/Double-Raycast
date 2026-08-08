@@ -1,0 +1,152 @@
+// =============================================================================
+// SPAWN RAYCAST FUNCTION
+// This function is run on the caster and spawns the raycast.
+// =============================================================================
+
+
+// Threshold for how close a ray has to be for it to hit a player.
+// This is the SQUARED radius of the hitbox circles in blocks².
+// Circles are centered at targets' torsos (Y+0.9), so head/feet are ~0.9 blocks from center.
+//
+// RECOMMENDED VALUES:
+//   1.0  = 1.0 block radius (minimum recommended - full player + small buffer)
+//   2.0  = 1.41 block radius (more forgiving, but may cause side-hit headshots)
+//   4.0  = 2.0 block radius (very forgiving)
+//   Higher values: for AOE attacks. Do not use headshot detection!
+globalvar ray/dist2 = 1.0
+
+// Initialize minimum distance tracking (large number = no hit yet)
+globalvar ray/minDist = 999999.0
+
+// =============================================================================
+// TRIG APPROXIMATIONS
+// Computes look vector from player's pitch and yaw
+// Output: globalvar ray/look/x, ray/look/y, ray/look/z (approximately unit length)
+// =============================================================================
+
+// CD1-3: Normalize yaw to 0-360 range
+if and (placeholder %player.pos.yaw% >= 0.0) {
+    var "temp3" = "%player.pos.yaw%D" false
+} else {
+    var "temp3" = "%player.pos.yaw%D" false
+    var "temp3" += 360.0 false
+}
+
+var "temp2" = "%var.player/temp3 0.0%D" false
+var "temp2" += 90.0 false
+
+if and (var "temp2" >= 180.0 0.0) {
+    var "temp2" -= 180.0 false
+}
+
+if and (var "temp2" >= 180.0 0.0) {
+    var "temp2" -= 270.0 false
+} else {
+    var "temp2" -= 90.0 false
+}
+
+// CD4: Compute sin/cos yaw
+if () {
+    globalvar "ray/look/x" = "%var.player/temp2 0.0%D" false
+    var "temp2" *= "%var.player/temp2 0.0%D" false
+    var "temp1" = 32400.0 false
+    var "temp1" += "%var.player/temp2 0.0%D" false
+    globalvar "ray/look/z" = 32400.0 false
+    var "temp2" *= 4.0 false
+    globalvar "ray/look/z" -= "%var.player/temp2 0.0%D" false
+    globalvar "ray/look/z" /= "%var.player/temp1 0.0%D" false
+    var "temp2" *= "%var.global/ray/look/x 0.0%D" false
+    var "temp2" /= 5508000.0 false
+    globalvar "ray/look/x" *= -0.017 false
+    globalvar "ray/look/x" += "%var.player/temp2 0.0%D" false
+}
+
+// CD5: Flip signs based on quadrant
+if and (var "temp3" >= 90.0 0.0, var "temp3" < 270.0 0.0) {
+    globalvar "ray/look/x" *= -1.0 false
+    globalvar "ray/look/z" *= -1.0 false
+}
+
+// CD6: Compute sin/cos pitch and apply to look vector
+if () {
+    var "temp2" = "%player.pos.pitch%D" false
+    globalvar "ray/look/y" = "%var.player/temp2 0.0%D" false
+    var "temp2" *= "%var.player/temp2 0.0%D" false
+    var "temp1" = 32400.0 false
+    var "temp1" += "%var.player/temp2 0.0%D" false
+    var "tempa" = 32400.0 true
+    var "temp2" *= 4.0 false
+    var "tempa" -= "%var.player/temp2 0.0%D" true
+    var "tempa" /= "%var.player/temp1 0.0%D" true
+    var "temp2" *= "%var.global/ray/look/y 0.0%D" false
+    var "temp2" /= 5508000.0 false
+    globalvar "ray/look/y" *= -0.017 false
+    globalvar "ray/look/y" += "%var.player/temp2 0.0%D" false
+    globalvar "ray/look/x" *= "%var.player/tempa 0.0%D" false
+    globalvar "ray/look/z" *= "%var.player/tempa 0.0%D" false
+}
+
+// Compute |look|² once so the hit test remains exact even though the trig
+// approximations do not produce a perfectly unit-length direction vector.
+if () {
+    globalvar ray/look/len2 = "%var.global/ray/look/x 0.0%D" false
+    globalvar ray/look/len2 *= "%var.global/ray/look/x 0.0%D" false
+    var temp1 = "%var.global/ray/look/y 0.0%D" false
+    var temp1 *= "%var.global/ray/look/y 0.0%D" false
+    globalvar ray/look/len2 += "%var.player/temp1 0.0%D" false
+    var temp1 = "%var.global/ray/look/z 0.0%D" false
+    var temp1 *= "%var.global/ray/look/z 0.0%D" false
+    globalvar ray/look/len2 += "%var.player/temp1 0.0%D" false
+
+    globalvar ray/dist2Scaled = "%var.global/ray/dist2 0.0%D" false
+    globalvar ray/dist2Scaled *= "%var.global/ray/look/len2 1.0%D" false
+}
+// DEBUG LOOK VECTOR
+// chat "Look: %var.global/ray/look/x% %var.global/ray/look/y% %var.global/ray/look/z%"
+
+// CD7: Set ray position (at eye level) and trigger raycast
+if () {
+    globalvar ray/pos/x = "%player.pos.x%D" false
+    globalvar ray/pos/y = "%player.pos.y%D" false
+    globalvar ray/pos/y += 1.62 false  // Eye height offset for sender's ray
+    globalvar ray/pos/z = "%player.pos.z%D" false
+    globalvar ray/active = 0
+    function "Raycast" // Trigger function cooldown for sender so running for all players doesn't cause issues
+    globalvar ray/active = 1
+    function "Raycast" true
+}
+
+// CD8: Resolve closest target and trigger callbacks
+if () {
+    function "Raycast:Resolve" true  // Let closest player trigger their callback
+}
+
+if (globalvar ray/minDist < 999999.0) {
+    function "Raycast:Sender"
+    // Triggers for sender if raycast hit something
+} else {
+    // Can add something in here if you want feedback for misses
+}
+
+// CD9: Final cleanup
+if () {
+    globalvar ray/look/x unset
+    globalvar ray/look/y unset
+    globalvar ray/look/z unset
+    globalvar ray/look/len2 unset
+    globalvar ray/pos/x unset
+    globalvar ray/pos/y unset
+    globalvar ray/pos/z unset
+    globalvar ray/dist2 unset
+    globalvar ray/dist2Scaled unset
+    globalvar ray/minDist unset
+    globalvar ray/length unset
+    globalvar ray/active unset
+    globalvar ray/headshot unset  // OPTIONAL: Headshot
+
+    // Cleanup trig temps
+    var temp1 unset
+    var temp2 unset
+    var temp3 unset
+    var tempa unset
+}

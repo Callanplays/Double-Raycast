@@ -1,0 +1,6 @@
+// Replace this example with caster-side behavior for your weapon or ability.
+if (globalvar ray/headshot = 1) {
+    chat "&c&lYou hit a HEADSHOT!"
+} else {
+    chat "&7You hit (bodyshot)"
+}
