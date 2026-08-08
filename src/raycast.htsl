@@ -74,7 +74,7 @@ if (var perpDistScaled2 <= globalvar ray/dist2Scaled, var rayDist >= 0) {
     var targetHeadMin = "%player.pos.y%D"
     var targetHeadMin += 1.4
     var targetHeadMax = "%player.pos.y%D"
-    var targetHeadMax += 1.7
+    var targetHeadMax += 2.0
 
     var ray/myHeadshot = 0
 }
