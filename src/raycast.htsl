@@ -10,6 +10,7 @@
 // globalvar ray/look/len2    -> actual squared length of the look vector
 // globalvar ray/dist2Scaled  -> radius² multiplied by look/len2
 // globalvar ray/headScaled2 -> head radius² multiplied by look/len2
+// globalvar ray/maxScaled2  -> maximum range² multiplied by look/len2
 
 // Skip the caster while the ray is inactive.
 if (globalvar ray/active = 0) {
@@ -68,29 +69,29 @@ if () {
     var perpDistScaled2 += "%var.player/offsetZ 0.0%D" false
     var perpDistScaled2 *= "%var.global/ray/look/len2 1.0%D" false
 
-    var temp1 = "%var.player/rayDist 0.0%D" false
-    var temp1 *= "%var.player/rayDist 0.0%D" false
-    var perpDistScaled2 -= "%var.player/temp1 0.0%D" false
+    var rayDist2 = "%var.player/rayDist 0.0%D" false
+    var rayDist2 *= "%var.player/rayDist 0.0%D" false
+    var perpDistScaled2 -= "%var.player/rayDist2 0.0%D" false
 
     var headOffsetY *= "%var.player/headOffsetY 0.0%D" false
     var headPerpScaled2 = "%var.player/offsetX 0.0%D" false
     var headPerpScaled2 += "%var.player/headOffsetY 0.0%D" false
     var headPerpScaled2 += "%var.player/offsetZ 0.0%D" false
     var headPerpScaled2 *= "%var.global/ray/look/len2 1.0%D" false
-    var temp1 = "%var.player/headDot 0.0%D" false
-    var temp1 *= "%var.player/headDot 0.0%D" false
-    var headPerpScaled2 -= "%var.player/temp1 0.0%D" false
+    var headDot2 = "%var.player/headDot 0.0%D" false
+    var headDot2 *= "%var.player/headDot 0.0%D" false
+    var headPerpScaled2 -= "%var.player/headDot2 0.0%D" false
 }
 
 // First accept a general body hit.
-if (var perpDistScaled2 <= globalvar ray/dist2Scaled, var rayDist >= 0) {
+if (var perpDistScaled2 <= globalvar ray/dist2Scaled, var rayDist >= 0, var rayDist2 <= globalvar ray/maxScaled2) {
     var ray/myDist = "%var.player/rayDist 0.0%D" false
     var ray/myHeadshot = 0
 }
 
 // A head hit overrides the body result and also works when the head lies just
 // outside the larger torso-centered hit sphere.
-if (var headPerpScaled2 <= globalvar ray/headScaled2, var headDot >= 0) {
+if (var headPerpScaled2 <= globalvar ray/headScaled2, var headDot >= 0, var headDot2 <= globalvar ray/maxScaled2) {
     var ray/myDist = "%var.player/headDot 0.0%D" false
     var ray/myHeadshot = 1
 }
@@ -115,5 +116,7 @@ if () {
     var dotY unset
     var dotZ unset
     var rayDist unset
+    var rayDist2 unset
+    var headDot2 unset
     // ray/myDist and ray/myHeadshot persist for the resolve phase.
 }

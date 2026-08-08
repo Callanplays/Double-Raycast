@@ -1,4 +1,5 @@
 {
+    "houseUuid": "2a22ef8d-4b0f-40c3-8cbd-cbeff5e009d1",
   "functions": [
     { "name": "Spawn Raycast", "actions": "src/spawn_raycast.htsl" },
     { "name": "Raycast", "actions": "src/raycast.htsl" },

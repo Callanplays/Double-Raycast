@@ -24,6 +24,9 @@ Headshots use a separate ray-distance test centered at `Y + 1.7`, so they work
 at any elevation angle. `ray/headDist2` configures the squared head radius;
 the default `0.2` is approximately a 0.45-block radius.
 
+The maximum range is configured with `ray/maxDist2`. Its default `225.0` is
+15², limiting body and head hits to 15 blocks without requiring a square root.
+
 The player test uses `|offset|²|look|² - (offset · look)²`, an algebraically
 equivalent form of the squared cross-product magnitude. `look/len2` is computed
 once per cast so the hit radius and headshot projection remain accurate even
