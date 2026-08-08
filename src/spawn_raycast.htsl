@@ -15,6 +15,10 @@
 //   Higher values: for AOE attacks. Do not use headshot detection!
 globalvar ray/dist2 = 1.0
 
+// Squared radius around the target's head center used for headshots.
+// 0.2 = approximately 0.45 blocks, covering the visible player head.
+globalvar ray/headDist2 = 0.2
+
 // Initialize minimum distance tracking (large number = no hit yet)
 globalvar ray/minDist = 999999.0
 
@@ -100,6 +104,8 @@ if () {
 
     globalvar ray/dist2Scaled = "%var.global/ray/dist2 0.0%D" false
     globalvar ray/dist2Scaled *= "%var.global/ray/look/len2 1.0%D" false
+    globalvar ray/headScaled2 = "%var.global/ray/headDist2 0.0%D" false
+    globalvar ray/headScaled2 *= "%var.global/ray/look/len2 1.0%D" false
 }
 // DEBUG LOOK VECTOR
 // chat "Look: %var.global/ray/look/x% %var.global/ray/look/y% %var.global/ray/look/z%"
@@ -139,6 +145,8 @@ if () {
     globalvar ray/pos/z unset
     globalvar ray/dist2 unset
     globalvar ray/dist2Scaled unset
+    globalvar ray/headDist2 unset
+    globalvar ray/headScaled2 unset
     globalvar ray/minDist unset
     globalvar ray/length unset
     globalvar ray/active unset

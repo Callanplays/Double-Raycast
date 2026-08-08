@@ -9,6 +9,7 @@
 // globalvar ray/dist2        -> squared radius threshold (blocks²)
 // globalvar ray/look/len2    -> actual squared length of the look vector
 // globalvar ray/dist2Scaled  -> radius² multiplied by look/len2
+// globalvar ray/headScaled2 -> head radius² multiplied by look/len2
 
 // Skip the caster while the ray is inactive.
 if (globalvar ray/active = 0) {
@@ -41,6 +42,16 @@ if () {
     var rayDist = "%var.player/dotX 0.0%D" false
     var rayDist += "%var.player/dotY 0.0%D" false
     var rayDist += "%var.player/dotZ 0.0%D" false
+
+    // Build a second offset and dot product for the center of the head.
+    var headOffsetY = "%player.pos.y%D" false
+    var headOffsetY += 1.7 false
+    var headOffsetY -= "%var.global/ray/pos/y 0.0%D" false
+    var headDot = "%var.player/dotX 0.0%D" false
+    var headDot += "%var.player/dotZ 0.0%D" false
+    var temp1 = "%var.player/headOffsetY 0.0%D" false
+    var temp1 *= "%var.global/ray/look/y 0.0%D" false
+    var headDot += "%var.player/temp1 0.0%D" false
 }
 
 // Compute |offset × look|² using Lagrange's identity:
@@ -60,26 +71,27 @@ if () {
     var temp1 = "%var.player/rayDist 0.0%D" false
     var temp1 *= "%var.player/rayDist 0.0%D" false
     var perpDistScaled2 -= "%var.player/temp1 0.0%D" false
+
+    var headOffsetY *= "%var.player/headOffsetY 0.0%D" false
+    var headPerpScaled2 = "%var.player/offsetX 0.0%D" false
+    var headPerpScaled2 += "%var.player/headOffsetY 0.0%D" false
+    var headPerpScaled2 += "%var.player/offsetZ 0.0%D" false
+    var headPerpScaled2 *= "%var.global/ray/look/len2 1.0%D" false
+    var temp1 = "%var.player/headDot 0.0%D" false
+    var temp1 *= "%var.player/headDot 0.0%D" false
+    var headPerpScaled2 -= "%var.player/temp1 0.0%D" false
 }
 
-// Track this player's distance and calculate the ray's Y at the hit point.
+// First accept a general body hit.
 if (var perpDistScaled2 <= globalvar ray/dist2Scaled, var rayDist >= 0) {
     var ray/myDist = "%var.player/rayDist 0.0%D" false
-
-    var hitY = "%var.player/rayDist 0.0%D" false
-    var hitY /= "%var.global/ray/look/len2 1.0%D" false
-    var hitY *= "%var.global/ray/look/y 0.0%D" false
-    var hitY += "%var.global/ray/pos/y 0.0%D" false
-
-    var targetHeadMin = "%player.pos.y%D"
-    var targetHeadMin += 1.4
-    var targetHeadMax = "%player.pos.y%D"
-    var targetHeadMax += 2.0
-
     var ray/myHeadshot = 0
 }
 
-if (var ray/myDist > 0, var hitY >= var targetHeadMin, var hitY <= var targetHeadMax) {
+// A head hit overrides the body result and also works when the head lies just
+// outside the larger torso-centered hit sphere.
+if (var headPerpScaled2 <= globalvar ray/headScaled2, var headDot >= 0) {
+    var ray/myDist = "%var.player/headDot 0.0%D" false
     var ray/myHeadshot = 1
 }
 
@@ -96,12 +108,12 @@ if () {
     var offsetZ unset
     var temp1 unset
     var perpDistScaled2 unset
+    var headOffsetY unset
+    var headDot unset
+    var headPerpScaled2 unset
     var dotX unset
     var dotY unset
     var dotZ unset
     var rayDist unset
-    var hitY unset
-    var targetHeadMin unset
-    var targetHeadMax unset
     // ray/myDist and ray/myHeadshot persist for the resolve phase.
 }
